@@ -1,0 +1,67 @@
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+public class StayPriceCalculatorTest {
+
+    void childDiscount(){
+        assertEquals(75, StayPriceCalculator.calculateStayPrice(3,10,false,false));
+    }
+
+    void seniorDiscount(){
+        assertEquals(129,  StayPriceCalculator.calculateStayPrice(3, 70, false, false));
+    }
+
+    void invalidLowNights() {
+        assertThrows(IllegalArgumentException.class, () ->
+                StayPriceCalculator.calculateStayPrice(0, 30, false, false));
+    }
+
+    void invalidHighNights() {
+        assertThrows(IllegalArgumentException.class, () ->
+                StayPriceCalculator.calculateStayPrice(20, 30, false, false));
+    }
+
+    void minimumNightBoundary() {
+        assertEquals(50,
+                StayPriceCalculator.calculateStayPrice(1, 30, false, false));
+    }
+
+    void maximumNightBoundary() {
+        assertEquals(700,
+                StayPriceCalculator.calculateStayPrice(14, 30, false, false));
+    }
+
+    void childAdultBoundary() {
+        assertEquals(50,
+                StayPriceCalculator.calculateStayPrice(2, 12, false, false));
+        assertEquals(100,
+                StayPriceCalculator.calculateStayPrice(2, 13, false, false));
+    }
+
+    void adultSeniorBoundary() {
+        assertEquals(100,
+                StayPriceCalculator.calculateStayPrice(2, 64, false, false));
+        assertEquals(80,
+                StayPriceCalculator.calculateStayPrice(2, 65, false, false));
+    }
+
+    void noDiscount() {
+        assertEquals(100,
+                StayPriceCalculator.calculateStayPrice(2, 30, false, false));
+    }
+
+    void residentOnlyDiscount() {
+        assertEquals(90,
+                StayPriceCalculator.calculateStayPrice(2, 30, true, false));
+    }
+
+    void veteranOnlyDiscount() {
+        assertEquals(90,
+                StayPriceCalculator.calculateStayPrice(2, 30, false, true));
+    }
+
+    void residentVeteranCombinedDiscount() {
+        assertEquals(81,
+                StayPriceCalculator.calculateStayPrice(2, 30, true, true));
+    }
+}
